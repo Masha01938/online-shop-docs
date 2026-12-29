@@ -5,7 +5,14 @@ participant "API заказов" as API
 
 User -> Client: Оформить заказ
 Client -> API: POST /orders
+
+alt Список товаров пуст
+API —> Client: 400 Bad Request
+Client —> User: Сообщение об ошибке
+else Список товаров не пуст
 API -> API: Создать заказ
-API --> Client: 201 Created, orderId
-Client --> User: Показать номер заказа
+API —> Client: 201 Created, orderId
+Client —> User: Показать номер заказа
+end
+
 @enduml
