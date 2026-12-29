@@ -1,0 +1,11 @@
+@startuml
+actor "Пользователь" as User
+participant "Интернет-магазин" as Client
+participant "API заказов" as API
+
+User -> Client: Оформить заказ
+Client -> API: POST /orders
+API -> API: Создать заказ
+API --> Client: 201 Created, orderId
+Client --> User: Показать номер заказа
+@enduml
